@@ -3,220 +3,213 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TOKO BODENG - Kasir</title>
+<title>TOKO BODENG</title>
 <style>
 *{box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
-body{margin:0;min-height:100vh;background:linear-gradient(135deg,#0f0c29,#302b63,#24243e);background-attachment:fixed;padding:12px;padding-bottom:90px;color:#fff}
-h1{text-align:center;font-size:28px;margin:12px 0 2px;text-shadow:0 0 15px #a855f7}
-.toko{text-align:center;font-size:16px;color:#fbbf24;font-weight:bold;letter-spacing:2px}
-.alamat{text-align:center;font-size:11px;color:#c4b5fd;margin:4px 12px 12px;line-height:1.4}
-.by{text-align:center;font-size:12px;color:#fbbf24;letter-spacing:3px;font-weight:bold;margin-bottom:16px}
-.card{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px;margin-bottom:12px}
-.row{display:flex;gap:10px}
-.box{flex:1;text-align:center;padding:12px;border-radius:14px;color:#fff}
-.masuk{background:linear-gradient(135deg,#16a34a,#22c55e)}.keluar{background:linear-gradient(135deg,#dc2626,#ef4444)}.untung{background:linear-gradient(135deg,#2563eb,#a855f7)}
-.box small{display:block;font-size:11px}.box b{font-size:17px}
-input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.95);font-size:15px;color:#111}
-button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:none;font-size:15px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:bold;cursor:pointer}
-button.del{background:#fee2e2;color:#dc2626;padding:6px;font-size:12px;width:auto}
-.btn-excel{background:linear-gradient(135deg,#16a34a,#22c55e)}
-.btn-struk{background:linear-gradient(135deg,#0ea5e9,#06b6d4)}
-.btn-out{background:rgba(255,255,255,.2)}
-.item{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.95);color:#111;padding:10px;border-radius:12px;margin:6px 0}
-.plus{color:#16a34a}.minus{color:#dc2626}
-.tabs{display:flex;gap:8px;margin-bottom:12px}
-.tabs button{background:rgba(255,255,255,.2)}
-.tabs button.on{background:#fff;color:#111}
-table{width:100%;font-size:13px;border-collapse:collapse}
-td,th{padding:8px;border-bottom:1px solid rgba(255,255,255,.2);text-align:left}
-.bar{height:18px;border-radius:6px;margin:4px 0}
-#loginPage{max-width:400px;margin:60px auto}
-#mainPage{display:none}
+body{margin:0;background:linear-gradient(135deg,#0f0c29,#302b63);padding:12px;color:#fff;padding-bottom:90px}
+h1{text-align:center;font-size:28px;margin:8px 0 2px}
+.toko{text-align:center;color:#fbbf24;font-weight:bold}
+.alamat{text-align:center;font-size:11px;color:#c4b5fd;margin:4px 12px 10px;line-height:1.4}
+.card{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.2);border-radius:18px;padding:14px;margin-bottom:12px}
+.row{display:flex;gap:10px}.box{flex:1;text-align:center;padding:12px;border-radius:14px}
+.masuk{background:linear-gradient(135deg,#16a34a,#22c55e)}.keluar{background:linear-gradient(135deg,#dc2626,#ef4444)}.untung{background:linear-gradient(135deg,#f59e0b,#f97316)}
+input,select{width:100%;padding:12px;margin:6px 0;border-radius:12px;border:none;font-size:15px}
+button{width:100%;padding:13px;margin:6px 0;border-radius:12px;border:none;font-size:15px;background:linear-gradient(135deg,#7c3aed,#2563eb);color:#fff;font-weight:bold}
+button.del{background:#fee2e2;color:#dc2626;padding:5px;width:auto;font-size:12px}
+.tabs{display:flex;gap:8px;overflow-x:auto}.tabs button{width:auto;white-space:nowrap;background:rgba(255,255,255,.2);padding:10px 14px}.tabs button.on{background:#fff;color:#111}
+.produk{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.p{background:#fff;color:#111;border-radius:14px;padding:10px;text-align:center;cursor:pointer}
+.p b{display:block;font-size:14px}.p span{font-size:11px;color:#666}
+.p .harga{color:#16a34a;font-weight:bold;font-size:15px}.p .modal{color:#888;font-size:12px}.p .untung{color:#f59e0b;font-size:12px;font-weight:bold}
+.cart-item{display:flex;justify-content:space-between;background:#fff;color:#111;padding:10px;border-radius:12px;margin:6px 0}
 .struk{background:#fff;color:#111;padding:16px;border-radius:12px;font-family:monospace;font-size:13px}
-.footer{text-align:center;color:#fbbf24;font-size:13px;margin-top:20px;font-weight:bold}
-.footer small{display:block;color:#a5b4fc;font-size:11px}
-@media print{body{background:#fff;color:#000}body *{visibility:hidden}#strukArea,#strukArea *{visibility:visible}#strukArea{position:absolute;top:0;left:0;width:100%}}
+.bar{height:16px;border-radius:6px;margin:4px 0}
+#loginPage{max-width:400px;margin:60px auto}#mainPage{display:none}
+.footer{text-align:center;color:#fbbf24;font-weight:bold}
+@media print{body *{visibility:hidden}#strukArea,#strukArea *{visibility:visible}#strukArea{position:absolute;top:0;left:0;width:100%}}
 </style>
 </head>
 <body>
 
 <div id="loginPage">
-<h1>🏪 TOKO BODENG</h1>
-<p class="toko">TOKO BODENG</p>
-<p class="alamat">Jl. Cempaka No.G-006 RT.Dusun 2/RW.RT-007, Batu Rusa, Merawang, Bangka Regency, Bangka Belitung Islands 33172</p>
-<p class="by">BY RDZLFTR</p>
-<div class="card">
-<h3 style="text-align:center">🔐 LOGIN</h3>
-<input id="user" placeholder="Username">
-<input id="pass" type="password" placeholder="Password">
-<button onclick="login()">MASUK 🚀</button>
-<p style="font-size:12px;color:#ddd;text-align:center">Default: admin / 1234</p>
-<p id="loginError" style="color:#fca5a5;text-align:center;display:none">Username / Password salah!</p>
-</div>
+<h1>🏪 TOKO BODENG</h1><p class="toko">KASIR TOKO BODENG</p><p class="alamat">Jl. Cempaka No.G-006 RT.Dusun 2/RW.RT-007, Batu Rusa, Merawang, Bangka 33172</p>
+<div class="card"><h3 style="text-align:center">🔐 LOGIN</h3><input id="user" placeholder="Username"><input id="pass" type="password" placeholder="Password"><button onclick="login()">MASUK 🚀</button><p style="font-size:12px;text-align:center">admin / 1234</p><p id="err" style="color:#fca5a5;text-align:center;display:none">Salah!</p></div>
 </div>
 
 <div id="mainPage">
-<h1>🏪 TOKO BODENG</h1>
-<p class="toko">KASIR TOKO BODENG</p>
-<p class="alamat">Jl. Cempaka No.G-006 RT.Dusun 2/RW.RT-007, Batu Rusa, Merawang, Bangka Regency, Bangka Belitung Islands 33172</p>
-<p class="by">BY RDZLFTR</p>
-<p style="text-align:center">Halo, <b id="namaUser"></b>! <button onclick="logout()" style="width:auto;padding:6px 12px;font-size:12px" class="btn-out">Logout</button></p>
+<h1>🏪 TOKO BODENG</h1><p class="toko">SEMBAKO • PULSA • LISTRIK • DATA • TOP UP</p><p class="alamat">Jl. Cempaka No.G-006, Batu Rusa, Merawang, Bangka 33172</p>
+<p style="text-align:center">Halo <b id="namaUser"></b>! <button onclick="logout()" style="width:auto;padding:6px 12px">Logout</button></p>
 
 <div class="card">
-<div class="row">
-<div class="box masuk"><small>PEMASUKAN</small><b id="tMasuk">Rp 0</b></div>
-<div class="box keluar"><small>PENGELUARAN</small><b id="tKeluar">Rp 0</b></div>
-</div>
-<div class="row" style="margin-top:10px"><div class="box untung"><small>SALDO / UNTUNG</small><b id="tSaldo">Rp 0</b></div></div>
-<p style="text-align:center;font-size:13px" id="infoHari"></p>
+<div class="row"><div class="box masuk"><small>OMSET HARI INI</small><b id="tMasuk">Rp 0</b></div><div class="box keluar"><small>MODAL KELUAR</small><b id="tKeluar">Rp 0</b></div></div>
+<div class="row" style="margin-top:10px"><div class="box untung"><small>UNTUNG BERSIH HARI INI</small><b id="tSaldo">Rp 0</b></div></div>
+<p style="text-align:center;font-size:12px" id="infoUntung"></p>
 </div>
 
-<!-- TAMBAH TRANSAKSI DI ATAS -->
+<!-- TAMBAH PRODUK + MODAL -->
+<div class="card" style="border:2px dashed #fbbf24">
+<h3>➕ Tambah Produk Baru</h3>
+<input id="namaProduk" placeholder="Nama Produk: misal Beras 5kg">
+<select id="katProduk">
+<option value="sembako">🍚 SEMBAKO</option>
+<option value="pulsa">📱 PULSA</option>
+<option value="listrik">⚡ PULSA LISTRIK</option>
+<option value="data">📶 PAKET DATA</option>
+<option value="topup">🎮 TOP UP GAME</option>
+<option value="lain">📦 LAINNYA</option>
+</select>
+<input id="modalProduk" type="number" placeholder="Harga MODAL (beli): misal 62000">
+<input id="hargaProduk" type="number" placeholder="Harga JUAL: misal 68000">
+<p style="font-size:12px;color:#fbbf24" id="previewUntung">Untung per produk akan muncul otomatis...</p>
+<button onclick="tambahProduk()" style="background:linear-gradient(135deg,#16a34a,#22c55e)">SIMPAN PRODUK ✅</button>
+</div>
+
 <div class="card">
-<h3>+ Tambah Transaksi</h3>
-<select id="jenis"><option value="masuk">✅ PEMASUKAN</option><option value="keluar">❌ PENGELUARAN</option></select>
-<input id="ket" placeholder="Keterangan: misal Jual Beras, Pulsa 10k, Token Listrik">
-<input id="nominal" type="number" placeholder="Nominal: misal 50000">
-<input id="tgl" type="date">
-<button onclick="tambah()">SIMPAN ✨</button>
-</div>
-
-<!-- GRAFIK DI BAWAH -->
-<div class="card">
-<h3>📊 Grafik Keuntungan 7 Hari Terakhir</h3>
-<div id="grafik"></div>
-</div>
-
+<h3>🛒 Pilih Produk - Tap Untuk Masuk Keranjang</h3>
 <div class="tabs">
-<button id="btnHarian" class="on" onclick="showTab('harian')">Harian</button>
-<button id="btnBulanan" onclick="showTab('bulanan')">Bulanan</button>
-<button id="btnSemua" onclick="showTab('semua')">Semua</button>
+<button class="on" onclick="filterKat('semua',this)">SEMUA</button>
+<button onclick="filterKat('sembako',this)">SEMBAKO</button>
+<button onclick="filterKat('pulsa',this)">PULSA</button>
+<button onclick="filterKat('listrik',this)">LISTRIK</button>
+<button onclick="filterKat('data',this)">DATA</button>
+<button onclick="filterKat('topup',this)">TOP UP</button>
+<button onclick="filterKat('lain',this)">LAIN</button>
+</div>
+<div class="produk" id="listProduk"></div>
+<p style="font-size:12px;color:#ddd;text-align:center" id="infoProduk"></p>
 </div>
 
+<div class="card">
+<h3>🧾 Keranjang</h3>
+<div id="cart"></div>
+<p style="text-align:right">Total Jual: <b id="totalCart">Rp 0</b></p>
+<p style="text-align:right;color:#fbbf24">Untung dari keranjang ini: <b id="untungCart">Rp 0</b></p>
+<input id="bayar" type="number" placeholder="Uang Pembeli, misal 100000">
+<p style="text-align:right">Kembalian: <b id="kembalian">Rp 0</b></p>
+<button onclick="checkout()" style="background:linear-gradient(135deg,#16a34a,#22c55e)">BAYAR & CETAK STRUK ✅</button>
+</div>
+
+<div class="card"><h3>💸 Pengeluaran Lain</h3><input id="ketKeluar" placeholder="Misal: Ongkir / Plastik"><input id="nomKeluar" type="number" placeholder="Nominal"><button onclick="tambahKeluar()" style="background:linear-gradient(135deg,#dc2626,#ef4444)">SIMPAN PENGELUARAN</button></div>
+
+<div class="card"><h3>📊 Grafik Untung 7 Hari</h3><div id="grafik"></div></div>
 <div class="card" id="listHarian"></div>
-<div class="card" id="listBulanan" style="display:none"></div>
-<div class="card" id="listSemua" style="display:none"></div>
 
 <div class="card" style="text-align:center">
-<h3>🧾 Struk & Download</h3>
-<button class="btn-struk" onclick="buatStruk()">CETAK STRUK HARI INI 🧾</button>
-<button class="btn-excel" onclick="downloadExcel()">DOWNLOAD EXCEL 📊</button>
-<button onclick="downloadBackup()" style="background:linear-gradient(135deg,#f59e0b,#f97316)">BACKUP DATA 💾</button>
+<button onclick="buatStrukTerakhir()" style="background:linear-gradient(135deg,#0ea5e9,#06b6d4)">LIHAT STRUK TERAKHIR 🧾</button>
+<button onclick="downloadExcel()" style="background:linear-gradient(135deg,#16a34a,#22c55e)">DOWNLOAD EXCEL 📊</button>
+<button onclick="hapusSemuaProduk()" style="background:rgba(255,255,255,.2)">Hapus Semua Produk (Reset)</button>
 </div>
 
-<div class="card" id="strukArea" style="display:none">
-<div class="struk" id="strukIsi"></div>
-<button onclick="window.print()">PRINT / SIMPAN PDF 🖨️</button>
-</div>
-
-<div class="footer">TOKO BODENG 🔥<small>Jl. Cempaka No.G-006, Batu Rusa, Merawang, Bangka 33172</small><small>MADE BY RDZLFTR</small></div>
+<div class="card" id="strukArea" style="display:none"><div class="struk" id="strukIsi"></div><button onclick="window.print()">PRINT / PDF 🖨️</button></div>
+<div class="footer">TOKO BODENG 🔥<small>MADE BY RDZLFTR</small></div>
 </div>
 
 <script>
-let data = JSON.parse(localStorage.getItem('bodeng_data_v1')||'[]');
-let isLogin = localStorage.getItem('bodeng_login')=='1';
-if(isLogin){showMain()}
-document.getElementById('tgl').value = new Date().toISOString().slice(0,10);
+let produk = JSON.parse(localStorage.getItem('bodeng_produk_v3')||'[]');
+let data = JSON.parse(localStorage.getItem('bodeng_data_v3')||'[]');
+let cart=[];
+let katAktif='semua';
+let strukTerakhir=null;
+if(localStorage.getItem('bodeng_login')=='1'){showMain()}
 function rupiah(n){return 'Rp '+Number(n).toLocaleString('id-ID')}
-function login(){
-  let u=document.getElementById('user').value;
-  let p=document.getElementById('pass').value;
-  if(u=='admin' && p=='1234'){
-    localStorage.setItem('bodeng_login','1');
-    localStorage.setItem('bodeng_user',u);
-    showMain();
-  }else{document.getElementById('loginError').style.display='block'}
+function hitungPreview(){
+  let m=Number(document.getElementById('modalProduk').value||0);
+  let j=Number(document.getElementById('hargaProduk').value||0);
+  if(m&&j){document.getElementById('previewUntung').innerText='Untung per produk: '+rupiah(j-m)+' ('+Math.round((j-m)/m*100)+'% )';}
 }
+document.getElementById('modalProduk').addEventListener('input',hitungPreview);
+document.getElementById('hargaProduk').addEventListener('input',hitungPreview);
+function login(){let u=document.getElementById('user').value,p=document.getElementById('pass').value;if(u=='admin'&&p=='1234'){localStorage.setItem('bodeng_login','1');showMain()}else{document.getElementById('err').style.display='block'}}
 function logout(){localStorage.removeItem('bodeng_login');location.reload()}
-function showMain(){
-  document.getElementById('loginPage').style.display='none';
-  document.getElementById('mainPage').style.display='block';
-  document.getElementById('namaUser').innerText=localStorage.getItem('bodeng_user')||'admin';
-  render();
+function showMain(){document.getElementById('loginPage').style.display='none';document.getElementById('mainPage').style.display='block';renderProduk();render();}
+function tambahProduk(){
+  let nama=document.getElementById('namaProduk').value.trim();
+  let kat=document.getElementById('katProduk').value;
+  let modal=Number(document.getElementById('modalProduk').value);
+  let harga=Number(document.getElementById('hargaProduk').value);
+  if(!nama||!modal||!harga){alert('Isi nama, modal & jual dulu!');return}
+  if(harga<=modal){if(!confirm('Harga jual lebih kecil dari modal! Untungnya minus! Tetap simpan?'))return}
+  produk.unshift({nama:nama,kat:kat,modal:modal,harga:harga});
+  localStorage.setItem('bodeng_produk_v3',JSON.stringify(produk));
+  document.getElementById('namaProduk').value='';document.getElementById('modalProduk').value='';document.getElementById('hargaProduk').value='';
+  document.getElementById('previewUntung').innerText='Untung per produk akan muncul otomatis...';
+  renderProduk();alert('Produk '+nama+' berhasil! Untung '+rupiah(harga-modal)+' per produk!');
 }
-function tambah(){
-  let j=document.getElementById('jenis').value;
-  let k=document.getElementById('ket').value;
-  let n=Number(document.getElementById('nominal').value);
-  let t=document.getElementById('tgl').value;
-  if(!k||!n||!t){alert('Isi semua dulu!');return}
-  data.unshift({jenis:j,ket:k,nominal:n,tgl:t});
-  localStorage.setItem('bodeng_data_v1',JSON.stringify(data));
-  document.getElementById('ket').value='';document.getElementById('nominal').value='';
-  render();
+function hapusProduk(i){if(confirm('Hapus produk ini?')){produk.splice(i,1);localStorage.setItem('bodeng_produk_v3',JSON.stringify(produk));renderProduk();}}
+function hapusSemuaProduk(){if(confirm('Hapus semua produk?')){produk=[];localStorage.setItem('bodeng_produk_v3',JSON.stringify(produk));renderProduk();}}
+function filterKat(k,btn){katAktif=k;document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('on'));btn.classList.add('on');renderProduk()}
+function renderProduk(){
+  let list=produk.filter(p=>katAktif=='semua'||p.kat==katAktif);
+  let html='';
+  if(list.length==0) html='<p style="grid-column:span 2;text-align:center">Belum ada produk.<br>Tambah di atas dulu ya!</p>';
+  list.forEach(p=>{
+    let idx=produk.indexOf(p);
+    let untung=p.harga-p.modal;
+    let emoji = p.kat=='sembako'?'🍚':p.kat=='pulsa'?'📱':p.kat=='listrik'?'⚡':p.kat=='data'?'📶':p.kat=='topup'?'🎮':'📦';
+    html+='<div class="p"><div onclick="addCart('+idx+')"><b>'+emoji+' '+p.nama+'</b><span>'+p.kat+'</span><div class="modal">Modal '+rupiah(p.modal)+'</div><div class="harga">Jual '+rupiah(p.harga)+'</div><div class="untung">Untung '+rupiah(untung)+'</div><small>Tap untuk +1</small></div><button class="del" onclick="hapusProduk('+idx+')">Hapus</button></div>';
+  });
+  document.getElementById('listProduk').innerHTML=html;
+  document.getElementById('infoProduk').innerText='Total '+produk.length+' produk tersimpan';
 }
-function hapus(i){if(confirm('Hapus?')){data.splice(i,1);localStorage.setItem('bodeng_data_v1',JSON.stringify(data));render();}}
+function addCart(idx){let p=produk[idx];let ada=cart.find(c=>c.nama==p.nama);if(ada)ada.qty++;else cart.push({nama:p.nama,harga:p.harga,modal:p.modal,qty:1});renderCart();}
+function renderCart(){
+  let html='';if(cart.length==0)html='<p>Keranjang kosong, tap produk di atas!</p>';
+  cart.forEach((c,i)=>{html+='<div class="cart-item"><div><b>'+c.nama+'</b><br><small>Jual '+rupiah(c.harga)+' x '+c.qty+' | Untung '+rupiah((c.harga-c.modal)*c.qty)+'</small></div><div style="text-align:right"><b>'+rupiah(c.harga*c.qty)+'</b><br><button class="del" onclick="hapusCart('+i+')">Hapus</button></div></div>'});
+  document.getElementById('cart').innerHTML=html;
+  let total=cart.reduce((a,b)=>a+b.harga*b.qty,0);
+  let untung=cart.reduce((a,b)=>a+(b.harga-b.modal)*b.qty,0);
+  document.getElementById('totalCart').innerText=rupiah(total);
+  document.getElementById('untungCart').innerText=rupiah(untung);
+  let bayar=Number(document.getElementById('bayar').value||0);
+  document.getElementById('kembalian').innerText=rupiah(Math.max(0,bayar-total));
+}
+document.getElementById('bayar').addEventListener('input',renderCart);
+function hapusCart(i){cart.splice(i,1);renderCart()}
+function checkout(){
+  if(cart.length==0){alert('Keranjang kosong!');return}
+  let total=cart.reduce((a,b)=>a+b.harga*b.qty,0);
+  let totalModal=cart.reduce((a,b)=>a+b.modal*b.qty,0);
+  let untung=total-totalModal;
+  let bayar=Number(document.getElementById('bayar').value||0);
+  if(bayar<total){alert('Uang kurang! Total '+rupiah(total));return}
+  let tgl=new Date().toISOString().slice(0,10);
+  let ket=cart.map(c=>c.nama+' x'+c.qty).join(', ');
+  data.unshift({jenis:'masuk',ket:ket,nominal:total,modal:totalModal,untung:untung,tgl:tgl,cart:[...cart],bayar:bayar});
+  localStorage.setItem('bodeng_data_v3',JSON.stringify(data));
+  strukTerakhir={cart:[...cart],total:total,bayar:bayar,tgl:tgl};
+  cart=[];document.getElementById('bayar').value='';
+  renderCart();render();buatStrukTerakhir();alert('Berhasil! Untung dari transaksi ini: '+rupiah(untung)+' | Kembalian '+rupiah(bayar-total));
+}
+function tambahKeluar(){let k=document.getElementById('ketKeluar').value;let n=Number(document.getElementById('nomKeluar').value);if(!k||!n){alert('Isi dulu!');return}let tgl=new Date().toISOString().slice(0,10);data.unshift({jenis:'keluar',ket:k,nominal:n,modal:0,untung:-n,tgl:tgl});localStorage.setItem('bodeng_data_v3',JSON.stringify(data));document.getElementById('ketKeluar').value='';document.getElementById('nomKeluar').value='';render();}
+function buatStrukTerakhir(){
+  if(!strukTerakhir){alert('Belum ada transaksi!');return}
+  let s=strukTerakhir;
+  let html='<div style="text-align:center"><b>TOKO BODENG</b><br>Jl. Cempaka No.G-006, Batu Rusa<br>Merawang, Bangka 33172<br>--------------------------------<br>'+s.tgl+'<br>--------------------------------</div>';
+  s.cart.forEach(c=>{html+='<div style="display:flex;justify-content:space-between"><span>'+c.nama+' x'+c.qty+'</span><span>'+rupiah(c.harga*c.qty)+'</span></div>'});
+  html+='--------------------------------<br><div style="display:flex;justify-content:space-between"><b>TOTAL</b><b>'+rupiah(s.total)+'</b></div><div style="display:flex;justify-content:space-between"><span>Bayar</span><span>'+rupiah(s.bayar)+'</span></div><div style="display:flex;justify-content:space-between"><span>Kembalian</span><span>'+rupiah(s.bayar-s.total)+'</span></div><br><div style="text-align:center">Terima Kasih Sudah Belanja di<br><b>TOKO BODENG</b> 🙏</div>';
+  document.getElementById('strukIsi').innerHTML=html;document.getElementById('strukArea').style.display='block';document.getElementById('strukArea').scrollIntoView({behavior:'smooth'});
+}
 function downloadExcel(){
   if(data.length==0){alert('Belum ada data!');return}
-  let csv="TOKO BODENG\nJl. Cempaka No.G-006, Batu Rusa, Merawang, Bangka 33172\n\nTanggal,Keterangan,Jenis,Nominal\n";
-  data.forEach(d=>{csv+=d.tgl+","+d.ket.replace(/,/g,' ')+","+(d.jenis=='masuk'?'Pemasukan':'Pengeluaran')+","+d.nominal+"\n"});
-  let masuk=data.filter(d=>d.jenis=='masuk').reduce((a,b)=>a+b.nominal,0);
-  let keluar=data.filter(d=>d.jenis=='keluar').reduce((a,b)=>a+b.nominal,0);
-  csv+="\nTOTAL PEMASUKAN,,,"+masuk+"\nTOTAL PENGELUARAN,,,"+keluar+"\nSALDO,,,"+(masuk-keluar)+"\n";
-  let blob=new Blob(["\uFEFF"+csv],{type:'text/csv'});
-  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TOKO-BODENG-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
-}
-function downloadBackup(){
-  let blob=new Blob([JSON.stringify(data)],{type:'application/json'});
-  let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='BACKUP-BODENG-'+new Date().toISOString().slice(0,10)+'.json';a.click();
-}
-function buatStruk(){
-  let hariIni=document.getElementById('tgl').value || new Date().toISOString().slice(0,10);
-  let hari=data.filter(d=>d.tgl==hariIni);
-  let masuk=hari.filter(d=>d.jenis=='masuk').reduce((a,b)=>a+b.nominal,0);
-  let keluar=hari.filter(d=>d.jenis=='keluar').reduce((a,b)=>a+b.nominal,0);
-  let html='<div style="text-align:center"><b>TOKO BODENG</b><br>Jl. Cempaka No.G-006 RT.Dusun 2/RW.RT-007<br>Batu Rusa, Merawang, Bangka 33172<br>--------------------------------<br>'+hariIni+'<br>--------------------------------</div>';
-  if(hari.length==0) html+='<p>Belum ada transaksi hari ini</p>';
-  hari.forEach(d=>{html+='<div style="display:flex;justify-content:space-between"><span>'+d.ket+'</span><span>'+(d.jenis=='masuk'?'+ ':'- ')+rupiah(d.nominal)+'</span></div>'});
-  html+='--------------------------------<br><div style="display:flex;justify-content:space-between"><span>Total Masuk</span><span>'+rupiah(masuk)+'</span></div><div style="display:flex;justify-content:space-between"><span>Total Keluar</span><span>'+rupiah(keluar)+'</span></div><div style="display:flex;justify-content:space-between"><b>UNTUNG</b><b>'+rupiah(masuk-keluar)+'</b></div><br><div style="text-align:center">Terima Kasih Sudah Belanja di<br><b>TOKO BODENG</b> 🙏<br>Jl. Cempaka No.G-006, Batu Rusa</div>';
-  document.getElementById('strukIsi').innerHTML=html;
-  document.getElementById('strukArea').style.display='block';
-  document.getElementById('strukArea').scrollIntoView({behavior:'smooth'});
+  let csv="TOKO BODENG\nJl. Cempaka No.G-006, Batu Rusa, Merawang, Bangka 33172\n\nTanggal,Keterangan,Omset,Modal,Untung\n";
+  data.forEach(d=>{let omset=d.jenis=='masuk'?d.nominal:0;let modal=d.jenis=='masuk'?(d.modal||0):d.nominal;let untung=d.jenis=='masuk'?(d.untung||0):-d.nominal;csv+=d.tgl+","+d.ket.replace(/,/g,' ')+","+omset+","+modal+","+untung+"\n"});
+  let blob=new Blob(["\uFEFF"+csv],{type:'text/csv'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='TOKO-BODENG-'+new Date().toISOString().slice(0,10)+'.csv';a.click();
 }
 function render(){
-  let masuk=data.filter(d=>d.jenis=='masuk').reduce((a,b)=>a+b.nominal,0);
-  let keluar=data.filter(d=>d.jenis=='keluar').reduce((a,b)=>a+b.nominal,0);
-  document.getElementById('tMasuk').innerText=rupiah(masuk);
-  document.getElementById('tKeluar').innerText=rupiah(keluar);
-  document.getElementById('tSaldo').innerText=rupiah(masuk-keluar);
   let hariIni=new Date().toISOString().slice(0,10);
-  let mHari=data.filter(d=>d.tgl==hariIni&&d.jenis=='masuk').reduce((a,b)=>a+b.nominal,0);
-  let kHari=data.filter(d=>d.tgl==hariIni&&d.jenis=='keluar').reduce((a,b)=>a+b.nominal,0);
-  document.getElementById('infoHari').innerText='Hari ini: Untung '+rupiah(mHari-kHari);
-  let gHtml='';
-  for(let i=6;i>=0;i--){
-    let d=new Date();d.setDate(d.getDate()-i);
-    let t=d.toISOString().slice(0,10);
-    let m=data.filter(x=>x.tgl==t&&x.jenis=='masuk').reduce((a,b)=>a+b.nominal,0);
-    let k=data.filter(x=>x.tgl==t&&x.jenis=='keluar').reduce((a,b)=>a+b.nominal,0);
-    let untung=m-k;
-    let max=Math.max(1,...data.map(x=>x.nominal));
-    let persen=Math.min(100,Math.abs(untung)/max*100+10);
-    gHtml+='<div style="font-size:12px">'+t+' - '+rupiah(untung)+'</div><div class="bar" style="width:'+persen+'%;background:'+(untung>=0?'linear-gradient(90deg,#22c55e,#a855f7)':'linear-gradient(90deg,#ef4444,#f97316)')+'"></div>';
-  }
+  let hari=data.filter(d=>d.tgl==hariIni);
+  let omset=hari.filter(d=>d.jenis=='masuk').reduce((a,b)=>a+b.nominal,0);
+  let modalJual=hari.filter(d=>d.jenis=='masuk').reduce((a,b)=>a+(b.modal||0),0);
+  let keluarLain=hari.filter(d=>d.jenis=='keluar').reduce((a,b)=>a+b.nominal,0);
+  let untung=hari.filter(d=>d.jenis=='masuk').reduce((a,b)=>a+(b.untung||0),0) - keluarLain;
+  document.getElementById('tMasuk').innerText=rupiah(omset);
+  document.getElementById('tKeluar').innerText=rupiah(modalJual+keluarLain);
+  document.getElementById('tSaldo').innerText=rupiah(untung);
+  document.getElementById('infoUntung').innerText='Omset '+rupiah(omset)+' - Modal '+rupiah(modalJual+keluarLain)+' = Untung '+rupiah(untung);
+  let gHtml='';for(let i=6;i>=0;i--){let d=new Date();d.setDate(d.getDate()-i);let t=d.toISOString().slice(0,10);let u=data.filter(x=>x.tgl==t).reduce((a,b)=>a+(b.untung||0),0);let max=Math.max(1,...data.map(x=>Math.abs(x.untung||0)));let persen=Math.min(100,Math.abs(u)/max*100+10);gHtml+='<div style="font-size:12px">'+t+' - Untung '+rupiah(u)+'</div><div class="bar" style="width:'+persen+'%;background:'+(u>=0?'linear-gradient(90deg,#22c55e,#a855f7)':'linear-gradient(90deg,#ef4444,#f97316)')+'"></div>';}
   document.getElementById('grafik').innerHTML=gHtml;
-  let byTgl={};
-  data.forEach(d=>{if(!byTgl[d.tgl])byTgl[d.tgl]={m:0,k:0}; if(d.jenis=='masuk')byTgl[d.tgl].m+=d.nominal; else byTgl[d.tgl].k+=d.nominal});
-  let hHtml='<h3>Keuntungan Harian</h3><table><tr><th>Tanggal</th><th>Masuk</th><th>Keluar</th><th>Untung</th></tr>';
-  Object.keys(byTgl).sort().reverse().forEach(t=>{hHtml+='<tr><td>'+t+'</td><td>'+rupiah(byTgl[t].m)+'</td><td>'+rupiah(byTgl[t].k)+'</td><td><b>'+rupiah(byTgl[t].m-byTgl[t].k)+'</b></td></tr>'});
-  document.getElementById('listHarian').innerHTML=hHtml+'</table>';
-  let byBulan={};
-  data.forEach(d=>{let b=d.tgl.slice(0,7); if(!byBulan[b])byBulan[b]={m:0,k:0}; if(d.jenis=='masuk')byBulan[b].m+=d.nominal; else byBulan[b].k+=d.nominal});
-  let bHtml='<h3>Rekap Bulanan</h3><table><tr><th>Bulan</th><th>Masuk</th><th>Keluar</th><th>Untung</th></tr>';
-  Object.keys(byBulan).sort().reverse().forEach(b=>{bHtml+='<tr><td>'+b+'</td><td>'+rupiah(byBulan[b].m)+'</td><td>'+rupiah(byBulan[b].k)+'</td><td><b>'+rupiah(byBulan[b].m-byBulan[b].k)+'</b></td></tr>'});
-  document.getElementById('listBulanan').innerHTML=bHtml+'</table>';
-  let sHtml='<h3>Semua Transaksi</h3>';
-  if(data.length==0) sHtml+='<p>Belum ada transaksi</p>';
-  data.forEach((d,i)=>{sHtml+='<div class="item"><div><b>'+d.ket+'</b><br><small>'+d.tgl+'</small></div><div style="text-align:right"><b class="'+(d.jenis=='masuk'?'plus':'minus')+'">'+(d.jenis=='masuk'?'+ ':'- ')+rupiah(d.nominal)+'</b><br><button class="del" onclick="hapus('+i+')">Hapus</button></div></div>'});
-  document.getElementById('listSemua').innerHTML=sHtml;
-}
-function showTab(t){
-  document.getElementById('listHarian').style.display=t=='harian'?'block':'none';
-  document.getElementById('listBulanan').style.display=t=='bulanan'?'block':'none';
-  document.getElementById('listSemua').style.display=t=='semua'?'block':'none';
-  document.getElementById('btnHarian').className=t=='harian'?'on':'';
-  document.getElementById('btnBulanan').className=t=='bulanan'?'on':'';
-  document.getElementById('btnSemua').className=t=='semua'?'on':'';
+  let byTgl={};data.forEach(d=>{if(!byTgl[d.tgl])byTgl[d.tgl]={omset:0,untung:0};if(d.jenis=='masuk'){byTgl[d.tgl].omset+=d.nominal;byTgl[d.tgl].untung+=(d.untung||0);}else{byTgl[d.tgl].untung-=d.nominal;}});
+  let h='<h3>Rekap Harian</h3>';Object.keys(byTgl).sort().reverse().forEach(t=>{h+='<div style="display:flex;justify-content:space-between;background:rgba(255,255,255,.1);padding:8px;border-radius:10px;margin:5px 0"><span>'+t+'</span><span>Omset '+rupiah(byTgl[t].omset)+' | Untung '+rupiah(byTgl[t].untung)+'</span></div>'});document.getElementById('listHarian').innerHTML=h;
 }
 </script>
 </body>
